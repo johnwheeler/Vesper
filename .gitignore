@@ -1,0 +1,66 @@
+# Swift Package Manager, Xcode and local distribution builds
+.build/
+.swiftpm/
+DerivedData/
+build/
+/dist/
+xcuserdata/
+*.xcuserstate
+*.xccheckout
+*.xcscmblueprint
+*.xcresult/
+*.xcarchive/
+*.dSYM/
+*.dSYM.zip
+*.app/
+*.pkg
+*.dmg
+
+# User settings, helper scripts and temporary output
+.DS_Store
+._*
+*.swp
+*.log
+*.tmp
+__pycache__/
+*.py[cod]
+.venv/
+.idea/
+.vscode/
+
+# Signing material and local configuration
+.env
+.env.*
+!.env.example
+*.local.xcconfig
+Secrets.xcconfig
+*.p8
+*.p12
+*.pfx
+*.pem
+*.key
+*.cer
+*.mobileprovision
+*.provisionprofile
+
+# Private design brief and machine-specific verification logs
+/Documentation/Brief.md
+/Documentation/*.txt
+
+# Local songs, exports, recordings and installed plug-ins
+*.vesper
+*.mid
+*.midi
+*.wav
+*.aif
+*.aiff
+*.caf
+*.flac
+*.mp3
+*.m4a
+*.f32
+*.mp4
+*.mov
+*.component/
+*.vst3/
+*.vst/

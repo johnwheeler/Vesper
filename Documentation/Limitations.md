@@ -1,0 +1,33 @@
+# What to know before a session
+
+## App and files
+
+- Vesper 0.3 uses project format 3 and generator 2 exclusively. Opening an earlier document reports an unsupported format without replacing the current project. There is no importer, conversion layer or compatibility mode.
+- The supplied app is an ad hoc signed Apple silicon build for macOS 26 or later. It has no Developer ID signature or Apple notarization. It was exercised on macOS 27.2.1. Building locally with Xcode is supported.
+- One dark project window edits a fixed-length 4/4 phrase. Choose 1, 2, 4 or 8 bars at creation. The reference layout is 1440 × 900, with a minimum of 1150 × 765. Track rows and mixer strips scroll independently. Use the track count menu to jump directly to a part.
+- Save explicitly. There is an unsaved-changes prompt and a 256-edit session history. No autosave recovery service is included. Monitor controls and changes made inside a plug-in’s own editor have their own behavior outside the composition history.
+- Track count is limited by the Mac’s available resources. Each track has an optional instrument and one role. Drum roles have five lanes, with one shared instrument, fader and insert chain per kit. Free MIDI has a sixteenth-note grid with per-step microtiming, up to eight simultaneous notes per onset and a two-octave inline keyboard with octave shifts. There is no continuous piano roll, recording from a controller, audio input or variable meter.
+- Locks, rhythm links, a small pitch range or a short selection can reduce the number of distinct ideas. A bank offers up to eight choices. **More ideas** explores other banks. A random performance is saved as a seed. Ordinary phrase playback repeats that performance. The optional variation per repeat applies in Song mode.
+
+## Notes and ties
+
+- Press N to open the three-octave audition keyboard. It previews one note at a time through the loaded instrument and channel settings. Each held preview has a 15-second safety release. Pressing Apply on a step or Bar hits assigns a single pitch per onset. For a chord stack, use Free MIDI’s inline Chord mode.
+- Ties start on a sounding step of a melodic lane. They suppress later attacks in the lane through the chosen bar, including across chord changes. They stop at the section boundary. Their audible length depends on the instrument envelope and sample playback mode. A single-bar project has no later bar to tie to.
+- On a melodic track, Drum lane changes the role throughout the project and captures the current rhythm and expression. The old melodic pitches and generator relationships are replaced. Existing drum tracks keep their per-step pitch pins when a lane is remapped.
+
+## Plug-ins and playback
+
+- Choose installed, native stereo Audio Units or VST3 plug-ins. Vesper supports one main stereo output, a main stereo input for effects and note events for instruments. Multiple outputs, plug-in MIDI routing, VST2, Audio Unit extensions requiring out-of-process hosting and Intel-only plug-ins on Apple silicon are outside this build.
+- The Sidechain menu appears for compatible effects with an extra audio input. Each insert accepts one track’s entire instrument mix before inserts, mute, pan and fader. Use a separate kick track if you want only the kick as the trigger. Some effects require selecting external detection in their own editors. A sidechain routes audio to the processor. Its effect on the signal depends on the processor’s settings.
+- The host loads plug-ins in process. A component that fails during initialization is reported when possible. A plug-in that crashes, stalls or displays a license prompt can affect the whole app. The tested combinations are listed in [Verification](Verification.md). Discovery alone says nothing about audio quality or compatibility.
+- VST3 discovery checks the standard system and user Library folders. A bundle without usable metadata can appear in both browsers. If a unique same-name Audio Unit is installed, its category is used as a hint. A bundle with multiple classes and no manifest uses the first compatible class. Renaming a VST3 bundle can break saved identification.
+- Parameter changes from a VST3 editor are delivered at render block boundaries. Note events carry sample offsets. Some plug-ins expose only a generic editor. Preset recall depends on the plug-in’s saved component and controller data. Sample libraries, external preset files, authorizations and transient controls are not embedded. A missing instrument stays silent and a missing insert is skipped. Their original state survives a save. WAV export requests that you resolve missing slots first.
+- Replacing instruments, changing effect order, routing a sidechain or changing hardware briefly suspends output. Faders, pan, sends, wet mix and bypass use live control updates. An empty return is silent. A bypassed, loaded return effect passes its input, so mute that return to remove it completely. Set a reverb or delay plug-in’s own wet mix for use on a send.
+- Processing delay is based on latency reported by the plug-ins, rounded to samples. Vesper aligns the dry and processed branches, tracks, returns and master. Stop and play after changing lookahead or oversampling. Incorrect, unreported or implausible delays above ten seconds per plug-in cannot be corrected reliably. Intentional echoes and reverb remain audible. The physical sound device adds its own delay.
+- Hardware rate follows the selected output. Changing a device’s buffer size in Audio Settings can affect other apps. Tests kept the hardware at 512 frames and used internal slices of up to 128 or 256 frames. Device removal, system sleep, aggregate devices and Bluetooth were outside the acceptance runs.
+
+## Export
+
+A WAV requires at least one track with an instrument and notes. Unassigned parts remain silent. A stereo WAV includes the audible mix, monitoring mutes and solo, inserts, sends and master at 48 kHz and 24 bits. It is rendered with separate plug-in instances, so instruments using free-running oscillators or internal randomness can sound slightly different. Exact length cuts off any remaining tails at the end. Additional tail choices are 2, 4, 8 or 16 seconds. WAV files are limited by the standard RIFF size.
+
+Type 1 MIDI contains the conductor, section markers and one named track per instrument at 960 PPQ. Drum kits use channel 10 on separate ports. Pitched tracks use the other channels, then additional ports. Some receiving applications ignore MIDI port metadata. MIDI carries musical events, song mutes and timing. Keep the `.vesper` project for generators, links, locks and plug-in settings.

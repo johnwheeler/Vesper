@@ -1,0 +1,4 @@
+# Preserve Steinberg's distributed header and license bytes across checkouts.
+Sources/StudioAudio/SDK/** -text -whitespace linguist-vendored
+Resources/VST3-LICENSE.txt -text -whitespace
+output/pdf/*.pdf binary
